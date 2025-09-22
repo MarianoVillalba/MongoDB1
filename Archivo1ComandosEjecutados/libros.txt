@@ -1,0 +1,109 @@
+db.libros.insertMany([
+  {
+    // Cada documento representa un libro
+    _id: 1, // Identificador único del libro. MongoDB lo requiere; si no se pone, MongoDB lo genera automáticamente.
+    titulo: "La Sombra del Viento", // Título del libro
+    autor: "Carlos Ruiz Zafón", // Autor
+    isbn: "978-84-080-1234-5", // Código ISBN del libro
+    genero: "Misterio", // Género literario
+    año_publicacion: 2001, // Año en que se publicó
+    editorial: "Planeta", // Editorial que lo publicó
+    paginas: 487, // Número de páginas
+    disponible: true, // Indica si el libro está disponible para préstamo
+    ubicacion: "Estante B-2" // Lugar físico donde se encuentra en la biblioteca
+  },
+  {
+    _id: 2,
+    titulo: "El Principito",
+    autor: "Antoine de Saint-Exupéry",
+    isbn: "978-84-250-9876-1",
+    genero: "Fábula",
+    año_publicacion: 1943,
+    editorial: "Gallimard",
+    paginas: 96,
+    disponible: true,
+    ubicacion: "Estante A-1"
+  },
+  {
+    _id: 3,
+    titulo: "Sapiens: De animales a dioses",
+    autor: "Yuval Noah Harari",
+    isbn: "978-84-944-9444-0",
+    genero: "Historia",
+    año_publicacion: 2011,
+    editorial: "Harper",
+    paginas: 498,
+    disponible: true,
+    ubicacion: "Estante C-3"
+  },
+  {
+    _id: 4,
+    titulo: "Crimen y Castigo",
+    autor: "Fiódor Dostoyevski",
+    isbn: "978-84-376-1234-5",
+    genero: "Novela",
+    año_publicacion: 1866,
+    editorial: "Penguin",
+    paginas: 671,
+    disponible: true,
+    ubicacion: "Estante D-4"
+  },
+  {
+    _id: 5,
+    titulo: "El Código Da Vinci",
+    autor: "Dan Brown",
+    isbn: "978-84-233-5678-9",
+    genero: "Thriller",
+    año_publicacion: 2003,
+    editorial: "Doubleday",
+    paginas: 489,
+    disponible: true,
+    ubicacion: "Estante B-4"
+  },
+  {
+    _id: 6,
+    titulo: "Orgullo y Prejuicio",
+    autor: "Jane Austen",
+    isbn: "978-84-204-4321-0",
+    genero: "Romance",
+    año_publicacion: 1813,
+    editorial: "Penguin",
+    paginas: 432,
+    disponible: true,
+    ubicacion: "Estante A-3"
+  },
+  {
+    _id: 7,
+    titulo: "Harry Potter y la Piedra Filosofal",
+    autor: "J.K. Rowling",
+    isbn: "978-84-204-5678-1",
+    genero: "Fantasía",
+    año_publicacion: 1997,
+    editorial: "Bloomsbury",
+    paginas: 309,
+    disponible: true,
+    ubicacion: "Estante C-1"
+  },
+  {
+  _id: 8,
+  titulo: "El Hobbit",
+  autor: "J.R.R. Tolkien",
+  isbn: "978-84-567-1234-5",
+  genero: "Fantasía",
+  año_publicacion: 1937,
+  editorial: "Allen & Unwin",
+  paginas: 310,
+  disponible: true,
+  ubicacion: "Estante C-2"
+});
+
+/*
+Explicación general:
+
+1. db.libros: Se refiere a la colección 'libros' dentro de la base de datos activa en MongoDB.
+2. insertMany([...]): Permite agregar varios documentos al mismo tiempo.
+3. Cada documento contiene campos descriptivos del libro: título, autor, ISBN, género, año, editorial, páginas, disponibilidad y ubicación.
+4. El campo _id es único y garantiza que no se repitan los libros en la colección.
+5. Este método es más eficiente que insertar cada libro por separado usando insertOne, especialmente cuando hay muchos registros.
+6. Se hace de esta manera para tener una base de datos inicial con ejemplos de libros, útil para pruebas, consultas o desarrollo de aplicaciones.
+*/ 

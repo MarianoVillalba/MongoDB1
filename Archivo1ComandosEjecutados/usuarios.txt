@@ -1,0 +1,92 @@
+db.usuarios.insertMany([
+  {
+    _id: 1, 
+    nombre: "Lucía", 
+    apellido: "Pérez", 
+    email: "lucia.perez@email.com", 
+    telefono: "099876543", 
+    direccion: "Calle Falsa 101", 
+    tipo: "estudiante", 
+    activo: true 
+  },
+  {
+    _id: 2,
+    nombre: "Andrés",
+    apellido: "Martínez",
+    email: "maravilla.martinez@email.com",
+    telefono: "098765432",
+    direccion: "Av. Siempre Viva 202",
+    tipo: "docente",
+    activo: true
+  },
+  {
+    _id: 3,
+    nombre: "Andres",
+    apellido: "Vombergar",
+    email: "vomber.andres@email.com",
+    telefono: "097654321",
+    direccion: "Calle Boedo 108",
+    tipo: "estudiante",
+    activo: true
+  },
+  {
+    _id: 4,
+    nombre: "Augusto",
+    apellido: "Yachuck",
+    email: "augu.yachu@email.com",
+    telefono: "096543210",
+    direccion: "Av. Error 404",
+    tipo: "administrativo",
+    activo: true
+  },
+  {
+    _id: 5,
+    nombre: "Sofía",
+    apellido: "Rodríguez",
+    email: "sofia.rodriguez@email.com",
+    telefono: "095432109",
+    direccion: "Calle Estrella 505",
+    tipo: "docente",
+    activo: true
+  },
+  {
+    _id: 6,
+    nombre: "Leo",
+    apellido: "Messi",
+    email: "leo.messi@email.com",
+    telefono: "094321098",
+    direccion: "Av. 147",
+    tipo: "estudiante",
+    activo: true
+  },
+  {
+    _id: 7,
+    nombre: "Diego",
+    apellido: "Torres",
+    email: "diego.torres@email.com",
+    telefono: "092109876",
+    direccion: "Av. Mar 808",
+    tipo: "administrativo",
+    activo: true
+  },
+  {
+    _id: 8,
+    nombre: "Camila",
+    apellido: "Nocito",
+    email: "camila.osito@email.com",
+    telefono: "091098765",
+    direccion: "Calle Luna 1800",
+    tipo: "estudiante",
+    activo: true
+  }
+]);
+
+/*
+Explicación general:
+
+1. db.usuarios: Se refiere a la colección 'usuarios' en la base de datos activa.
+2. insertMany([...]): Inserta todos los documentos (usuarios) de una sola vez.
+3. Cada documento contiene información relevante del usuario: nombre, apellido, email, teléfono, dirección, tipo y estado.
+4. El campo _id es único y asegura que cada usuario se identifique sin duplicados.
+5. Esto permite tener una **colección de usuarios inicial** para realizar consultas, simulaciones de préstamos o relaciones con libros.
+*/

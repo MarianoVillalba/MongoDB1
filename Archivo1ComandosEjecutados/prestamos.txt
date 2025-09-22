@@ -1,0 +1,76 @@
+db.prestamos.insertMany([
+  {
+    _id: 1, // Identificador único del préstamo
+    usuario_id: 1, // Relaciona el préstamo con el usuario que lo tomó
+    libro_isbn: "978-84-080-1234-5", // ISBN del libro prestado
+    fecha_prestamo: new Date("2025-09-01"), // Fecha en que se realizó el préstamo
+    fecha_devolucion_esperada: new Date("2025-09-15"), // Fecha límite para devolver el libro
+    fecha_devolucion_real: null, // Fecha real de devolución (null porque aún no fue devuelto)
+    estado: "activo", // Estado del préstamo: activo, devuelto o vencido
+    multa: 0 // Multa aplicada si se entregó tarde
+  },
+  {
+    _id: 2,
+    usuario_id: 2,
+    libro_isbn: "978-84-250-9876-1",
+    fecha_prestamo: new Date("2025-08-20"),
+    fecha_devolucion_esperada: new Date("2025-09-03"),
+    fecha_devolucion_real: new Date("2025-09-02"), // Se devolvió antes de la fecha límite
+    estado: "devuelto",
+    multa: 0
+  },
+  {
+    _id: 3,
+    usuario_id: 3,
+    libro_isbn: "978-84-944-9444-0",
+    fecha_prestamo: new Date("2025-09-05"),
+    fecha_devolucion_esperada: new Date("2025-09-19"),
+    fecha_devolucion_real: null,
+    estado: "activo",
+    multa: 0
+  },
+  {
+    _id: 4,
+    usuario_id: 5,
+    libro_isbn: "978-84-376-1234-5",
+    fecha_prestamo: new Date("2025-08-01"),
+    fecha_devolucion_esperada: new Date("2025-08-15"),
+    fecha_devolucion_real: new Date("2025-08-20"), // Se devolvió tarde
+    estado: "vencido",
+    multa: 5 // Multa aplicada por retraso
+  },
+  {
+    _id: 5,
+    usuario_id: 6,
+    libro_isbn: "978-84-233-5678-9",
+    fecha_prestamo: new Date("2025-09-10"),
+    fecha_devolucion_esperada: new Date("2025-09-24"),
+    fecha_devolucion_real: null,
+    estado: "activo",
+    multa: 0
+  },
+  {
+    _id: 6,
+    usuario_id: 7,
+    libro_isbn: "978-84-204-4321-0",
+    fecha_prestamo: new Date("2025-08-25"),
+    fecha_devolucion_esperada: new Date("2025-09-08"),
+    fecha_devolucion_real: new Date("2025-09-07"), // Se devolvió a tiempo
+    estado: "devuelto",
+    multa: 0
+  }
+]);
+
+/*
+Explicación general:
+
+1. db.prestamos: Colección que registra todos los préstamos de libros.
+2. insertMany([...]): Inserta todos los documentos de préstamo a la vez.
+3. Cada documento contiene:
+   - usuario_id: identifica al usuario que hizo el préstamo
+   - libro_isbn: identifica el libro prestado
+   - fechas de préstamo, devolución esperada y real
+   - estado: indica si el libro está activo, devuelto o vencido
+   - multa: cantidad a pagar si se devolvió tarde
+4. Esto permite simular un **sistema de biblioteca completo**, relacionando libros, usuarios y préstamos.
+*/

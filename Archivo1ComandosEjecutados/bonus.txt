@@ -1,0 +1,46 @@
+//Crear un préstamo nuevo
+db.prestamos.insertOne({
+  usuario_id: 3,                       // Usamos el _id del usuario, no la cédula
+  libro_isbn: "978-84-944-9444-0",     // Libro diferente
+  fecha_prestamo: new Date(),           // Fecha actual
+  fecha_devolucion_esperada: new Date(Date.now() + 21*24*60*60*1000), // 21 días
+  fecha_devolucion_real: null,          // Aún no devuelto
+  estado: "activo",
+  multa: 0
+})
+
+
+
+
+//Marcar libro como no disponible cuando se presta
+db.libros.updateOne(
+  {isbn: "978-84-944-9444-0"},         // Libro del nuevo préstamo
+  {$set: {disponible: false}}
+)
+
+
+
+//Procesar devolución de libro
+db.prestamos.updateOne(
+  {usuario_id: 3, libro_isbn: "978-84-944-9444-0", estado: "activo"},
+  {$set: {
+    fecha_devolucion_real: new Date(),
+    estado: "devuelto",
+    multa: 2 // Por ejemplo, el libro se devolvió con retraso
+  }}
+)
+
+db.libros.updateOne(
+  {isbn: "978-84-944-9444-0"},
+  {$set: {disponible: true}}
+)
+
+
+// Buscar préstamos activos que vencen en los próximos 3 días
+db.prestamos.find({
+  estado: "activo",  // Solo prestamos aún activos
+  fecha_devolucion_esperada: {
+    $gte: new Date(),  // Que ya estén prestados (hoy o después)
+    $lte: new Date(Date.now() + 3*24*60*60*1000) // Hasta 3 días desde hoy
+  }
+}).pretty()
